@@ -1,0 +1,604 @@
+<div class="demo-ribbon">
+  <span class="demo-ribbon__dot" aria-hidden="true"></span>
+  <span>{{ translate(clinic.tagline) }}</span>
+  <span class="demo-ribbon__divider" aria-hidden="true"></span>
+  <span>{{ translate('Adult primary care') }} · {{ clinic.city }}</span>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" [attr.aria-label]="clinic.name + ' · ' + translate('Clinic home')" (click)="closeMenu()">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42" fill="none">
+          <path d="M21 5v32M5 21h32" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <circle cx="21" cy="21" r="17" stroke="currentColor" stroke-width="1.5" opacity=".3" />
+          <path d="M21 5c7.5 0 13.5 7.2 13.5 16S28.5 37 21 37 7.5 29.8 7.5 21 13.5 5 21 5Z" stroke="currentColor" stroke-width="1.5" opacity=".35" />
+        </svg>
+      </span>
+      <span class="brand__words">
+        <strong>{{ clinic.name }}</strong>
+        <small>{{ translate('PERSONAL CARE, THOUGHTFULLY') }}</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-label]="translate('Toggle navigation menu')"
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-controls="primary-navigation"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav id="primary-navigation" class="main-nav" [class.main-nav--open]="mobileMenuOpen" [attr.aria-label]="translate('Main navigation')">
+      <a href="#about" (click)="closeMenu()">{{ translate('About') }}</a>
+      <a href="#care" (click)="closeMenu()">{{ translate('Our care') }}</a>
+      <a href="#visit" (click)="closeMenu()">{{ translate('Visit us') }}</a>
+      <a href="#stories" (click)="closeMenu()">{{ translate('Kind words') }}</a>
+      <a href="#contact" (click)="closeMenu()">{{ translate('Contact') }}</a>
+      <label class="sr-only" for="site-language">{{ translate('Select language') }}</label>
+      <select
+        id="site-language"
+        class="language-select"
+        #languageSelector
+        [attr.aria-label]="translate('Select language')"
+        (change)="changeLanguage(languageSelector.value)"
+      >
+        @for (language of languages; track language.code) {
+          <option [value]="language.code" [selected]="language.code === currentLanguage">{{ language.label }}</option>
+        }
+      </select>
+      <a class="button button--nav" href="#appointment" (click)="closeMenu()">
+        {{ translate('Book a visit') }} <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('A gentler way to feel better') }}</p>
+        <h1>{{ translate('Good health starts with') }} <em>{{ translate('being heard.') }}</em></h1>
+        <p class="hero__intro">
+          {{ translate(doctor.introduction) }}
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#appointment">
+            {{ translate('Request an appointment') }} <span class="button__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="button button--text" [href]="'tel:' + clinic.phoneLink">
+            <span class="phone-symbol" aria-hidden="true">↗</span> {{ translate('Call the clinic') }}
+          </a>
+        </div>
+        <div class="hero__trust">
+          <div class="avatar-stack" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=84&h=84&q=75" alt="" />
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=84&h=84&q=75" alt="" />
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=84&h=84&q=75" alt="" />
+          </div>
+          <div>
+            <div class="trust-stars" [attr.aria-label]="translate('Example rating, not verified')">★★★★★ <span>{{ translate('Example profile') }}</span></div>
+            <p>{{ translate('Thoughtful care, one person at a time') }}</p>
+          </div>
+        </div>
+        <span class="hero__scribble" aria-hidden="true">{{ translate('care, with a little more care') }}</span>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__image-frame">
+          <img
+            class="hero__portrait"
+            [src]="doctor.portraitUrl"
+            [alt]="doctor.name + ', ' + doctor.credentials"
+            fetchpriority="high"
+          />
+          <div class="hero__image-shade"></div>
+          <div class="portrait-caption">
+            <span class="portrait-caption__plus" aria-hidden="true">+</span>
+            <span><strong>{{ doctor.name }}</strong><small>{{ doctor.credentials }}</small></span>
+          </div>
+        </div>
+        <div class="experience-card">
+          <span class="experience-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v17m-8.5-8.5h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </span>
+          <span><strong>{{ doctor.experienceYears }}+ {{ translate('years') }}</strong><small>{{ translate('years of caring experience') }}</small></span>
+        </div>
+        <div class="hero__sunburst" aria-hidden="true"></div>
+        <span class="hero__tiny-note" aria-hidden="true">{{ translate('a good day') }}<br />{{ translate('to feel better') }}</span>
+      </div>
+    </div>
+    <div class="hero__bottom container">
+      <span>{{ translate('PRIMARY CARE FOR THE WHOLE YOU') }}</span>
+      <span class="hero__bottom-rule"></span>
+      <span>{{ translate('HUMAN FIRST. ALWAYS.') }}</span>
+    </div>
+  </section>
+
+  <section class="proof-strip" [attr.aria-label]="translate('Clinic highlights')">
+    <div class="container proof-strip__inner">
+      <div class="proof-item">
+        <strong><span [appCountUp]="doctor.experienceYears" countSuffix="+">0+</span></strong>
+        <span>{{ translate('years of experience') }}</span>
+      </div>
+      <span class="proof-divider" aria-hidden="true"></span>
+      <div class="proof-item">
+        <strong><span [appCountUp]="doctor.patientsSupported" countSuffix="+">0+</span></strong>
+        <span>{{ translate('people supported') }} <i>{{ translate('(sample)') }}</i></span>
+      </div>
+      <span class="proof-divider" aria-hidden="true"></span>
+      <div class="proof-item">
+        <strong><span [appCountUp]="doctor.rating" countSuffix="/5">0/5</span></strong>
+        <span>{{ translate('example profile rating') }}</span>
+      </div>
+      <div class="proof-note">{{ translate('All profile statistics are illustrative demo content.') }}</div>
+    </div>
+  </section>
+
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual" appReveal>
+        <div class="about-visual__image">
+          <img
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85"
+            [attr.alt]="translate('A doctor listening attentively during a consultation')"
+            loading="lazy"
+          />
+        </div>
+        <div class="about-note">
+          <span class="about-note__mark" aria-hidden="true">“</span>
+          <p>{{ translate('Care should feel like a conversation, not a checklist.') }}</p>
+          <small>{{ translate('— OUR APPROACH') }}</small>
+        </div>
+        <span class="about-visual__ornament" aria-hidden="true"></span>
+      </div>
+      <div class="about-copy" appReveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('Meet your doctor') }}</p>
+        <h2>{{ translate('Medicine with a') }} <em>{{ translate('human touch.') }}</em></h2>
+        <p class="section-lead">
+          {{ translate('At') }} {{ clinic.name }}, {{ translate('good care starts with good conversation. Dr.') }}
+          {{ doctor.name.split(' ').slice(1).join(' ') }} {{ translate('believes the best health plan is one you understand — and feel confident following.') }}
+        </p>
+        <p class="body-copy">{{ translate('From a first question to long-term wellbeing, every visit is a chance to slow down, look at the whole picture and make thoughtful choices together. No rushing, no one-size-fits-all answers.') }}</p>
+        <div class="doctor-details">
+          <div class="doctor-detail">
+            <span class="detail-symbol" aria-hidden="true">✳</span>
+            <span><strong>{{ doctor.credentials }}</strong><small>{{ translate('Medical qualifications · sample profile') }}</small></span>
+          </div>
+          <div class="doctor-detail">
+            <span class="detail-symbol" aria-hidden="true">⌖</span>
+            <span><strong>{{ translate(doctor.specialty) }}</strong><small>{{ translate('Specialty ·') }} {{ doctor.experienceYears }} {{ translate('years’ experience') }}</small></span>
+          </div>
+          <div class="doctor-detail">
+            <span class="detail-symbol" aria-hidden="true">✦</span>
+            <span><strong>{{ doctor.affiliations.join(' · ') }}</strong><small>{{ translate('Sample affiliations — verify before publishing') }}</small></span>
+          </div>
+          <div class="doctor-detail">
+            <span class="detail-symbol" aria-hidden="true">↗</span>
+            <span><strong>{{ translate(doctor.registration) }}</strong><small>{{ translate('Verify registration before publishing') }}</small></span>
+          </div>
+        </div>
+        <div class="achievement-list">
+          <span class="achievement-list__label">{{ translate('Professional highlights · sample') }}</span>
+          @for (achievement of doctor.achievements; track achievement) {
+            <span class="achievement-pill"><span aria-hidden="true">✦</span>{{ translate(achievement) }}</span>
+          }
+        </div>
+        <a class="text-link" href="#appointment">{{ translate('Get to know us at your first visit') }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section care-section" id="care">
+    <div class="container">
+      <div class="section-heading" appReveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('Care that meets you where you are') }}</p>
+          <h2>{{ translate('Here for your') }} <em>{{ translate('whole health.') }}</em></h2>
+        </div>
+        <p class="section-heading__aside">{{ translate('A little more time. A lot more listening. Care that sees the person, not just the symptoms.') }}</p>
+      </div>
+      <div class="service-grid">
+        @for (service of services; track service.name; let index = $index) {
+          <article class="service-card" appReveal [style.--reveal-delay]="(index % 3) * 90 + 'ms'">
+            <span class="service-card__icon" aria-hidden="true">
+              @switch (service.icon) {
+                @case ('spark') {
+                  <svg viewBox="0 0 32 32" fill="none"><path d="m16 4 2.8 8.2L27 15l-8.2 2.8L16 26l-2.8-8.2L5 15l8.2-2.8L16 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="m25 21 1.3 3.7L30 26l-3.7 1.3L25 31l-1.3-3.7L20 26l3.7-1.3L25 21Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
+                }
+                @case ('heart') {
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M27 12.2c0 7.1-11 14.3-11 14.3S5 19.3 5 12.2a6.1 6.1 0 0 1 11-3.7 6.1 6.1 0 0 1 11 3.7Z" stroke="currentColor" stroke-width="1.7" /><path d="M8 16h5l2-4 3.1 8 2-4H25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                }
+                @case ('pulse') {
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M5 17h5l3-9 5.2 17 3.3-10H27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.4" opacity=".4" /></svg>
+                }
+                @case ('flower') {
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M16 16c-6-2-7-8-3.5-10 3-1.7 5.5 3 3.5 10Zm0 0c2-6 8-7 10-3.5 1.7 3-3 5.5-10 3.5Zm0 0c6 2 7 8 3.5 10-3 1.7-5.5-3-3.5-10Zm0 0c-2 6-8 7-10 3.5-1.7-3 3-5.5 10-3.5Z" stroke="currentColor" stroke-width="1.5" /><circle cx="16" cy="16" r="2.1" fill="currentColor" /></svg>
+                }
+                @case ('leaf') {
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M26 6C13 6 6 11 6 19a7 7 0 0 0 7 7c8 0 13-7 13-20Z" stroke="currentColor" stroke-width="1.7" /><path d="M7 26c4-7 8-10 15-14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                }
+                @default {
+                  <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="5" width="18" height="23" rx="3" stroke="currentColor" stroke-width="1.7" /><path d="M12 11h8m-8 5h8m-8 5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><path d="M12 5V3h8v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                }
+              }
+            </span>
+            <span class="service-card__number">0{{ index + 1 }}</span>
+            <h3>{{ translate(service.name) }}</h3>
+            <p>{{ translate(service.description) }}</p>
+            <a class="service-card__link" href="#appointment" [attr.aria-label]="translate('Request an appointment for') + ' ' + translate(service.name)">
+              {{ translate('Learn about this care') }} <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        }
+      </div>
+      <p class="care-disclaimer">{{ translate('Services listed are sample content. Please confirm the services offered by your clinic.') }}</p>
+    </div>
+  </section>
+
+  <section class="visit-banner">
+    <div class="container visit-banner__inner">
+      <span class="visit-banner__flower" aria-hidden="true">✳</span>
+      <div>
+        <p class="eyebrow eyebrow--light">{{ translate('Your next step can be a small one') }}</p>
+        <h2>{{ translate('A little care goes') }} <em>{{ translate('a long way.') }}</em></h2>
+      </div>
+      <a class="button button--cream" href="#appointment">{{ translate('Find a time that works') }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section appointment-section" id="appointment">
+    <div class="container appointment-layout">
+      <div class="appointment-aside" appReveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('Make time for you') }}</p>
+        <h2>{{ translate('Let’s find a') }} <em>{{ translate('good time.') }}</em></h2>
+        <p class="section-lead">{{ translate('Pick a preferred date and time. We’ll show you what’s currently available in this demo.') }}</p>
+        <div class="appointment-promise">
+          <span class="promise-icon" aria-hidden="true">✳</span>
+          <p><strong>{{ translate('A note about this demo') }}</strong><br />{{ translate('Your request stays in this browser session. The clinic does not receive it and your visit is not confirmed.') }}</p>
+        </div>
+        <div class="appointment-meta">
+          <span class="appointment-meta__icon" aria-hidden="true">◷</span>
+          <div><strong>{{ translate('First visit') }}</strong><span>{{ clinic.currency }} {{ clinic.consultationFee }} <small>{{ translate('· sample consultation fee') }}</small></span></div>
+        </div>
+        <div class="appointment-meta">
+          <span class="appointment-meta__icon" aria-hidden="true">♡</span>
+          <div><strong>{{ translate('Need a hand?') }}</strong><a [href]="'tel:' + clinic.phoneLink">{{ clinic.phone }}</a></div>
+        </div>
+      </div>
+
+      <div class="booking-card" appReveal>
+        @if (bookingResult; as result) {
+          <div class="booking-success" role="status" aria-live="polite">
+            <span class="success-icon" aria-hidden="true">✓</span>
+            <p class="eyebrow">{{ translate('Demo request created') }}</p>
+            <h3>{{ translate('Thank you,') }} {{ result.request.fullName.split(' ')[0] }}.</h3>
+            <p>{{ translate('Your preferred time is noted in this browser only. The clinic has not received or confirmed an appointment.') }}</p>
+            <div class="reference-box">
+              <span>{{ translate('YOUR REQUEST REFERENCE') }}</span>
+              <strong>{{ result.reference }}</strong>
+            </div>
+            <div class="request-summary">
+              <span>{{ translate(result.request.consultationType) }}</span>
+              <strong>{{ result.request.appointmentDate }} · {{ formatTime(result.request.appointmentTime) }}</strong>
+            </div>
+            <a class="button button--primary button--full" [href]="whatsappShareUrl" target="_blank" rel="noopener noreferrer">
+              {{ translate('Share request via WhatsApp') }} <span aria-hidden="true">↗</span>
+            </a>
+            <p class="success-note">{{ translate('This opens WhatsApp with a message for you to send. It does not confirm your visit.') }}</p>
+            <button class="text-link reset-booking" type="button" (click)="startAnotherRequest()">{{ translate('Make another request') }} <span aria-hidden="true">↗</span></button>
+          </div>
+        } @else {
+          <div class="booking-card__heading">
+            <span class="step-tag">{{ translate('01') }} <span>—</span> {{ translate('YOUR VISIT') }}</span>
+            <h3>{{ translate('Request a visit') }}</h3>
+            <p>{{ translate('Fields marked') }} <span aria-hidden="true">*</span> {{ translate('are required.') }}</p>
+          </div>
+          <form [formGroup]="appointmentForm" (ngSubmit)="submitAppointment()" novalidate>
+            <div class="form-grid">
+              <div class="form-field form-field--wide">
+                <label for="patient-name">{{ translate('Your full name') }} <span>*</span></label>
+                <input id="patient-name" type="text" formControlName="fullName" autocomplete="name" [placeholder]="translate('e.g. Maya Sharma')" />
+                @if (appointmentForm.controls.fullName.touched && appointmentForm.controls.fullName.invalid) {
+                  <small class="field-error">{{ translate('Please enter at least 2 characters.') }}</small>
+                }
+              </div>
+              <div class="form-field">
+                <label for="patient-mobile">{{ translate('Mobile number') }} <span>*</span></label>
+                <input id="patient-mobile" type="tel" formControlName="mobile" autocomplete="tel" placeholder="+91 98765 43210" />
+                @if (appointmentForm.controls.mobile.touched && appointmentForm.controls.mobile.invalid) {
+                  <small class="field-error">{{ translate('Enter a valid phone number.') }}</small>
+                }
+              </div>
+              <div class="form-field">
+                <label for="patient-email">{{ translate('Email') }} <span class="label-optional">{{ translate('Optional') }}</span></label>
+                <input id="patient-email" type="email" formControlName="email" autocomplete="email" [placeholder]="translate('you@example.com')" />
+                @if (appointmentForm.controls.email.touched && appointmentForm.controls.email.invalid) {
+                  <small class="field-error">{{ translate('Enter a valid email address.') }}</small>
+                }
+              </div>
+              <div class="form-field form-field--wide">
+                <label for="consultation-type">{{ translate('What would you like help with?') }} <span>*</span></label>
+                <select id="consultation-type" formControlName="consultationType">
+                  <option value="Initial consultation">{{ translate('Initial consultation') }}</option>
+                  <option value="Follow-up visit">{{ translate('Follow-up visit') }}</option>
+                  <option value="Preventive health consultation">{{ translate('Preventive health consultation') }}</option>
+                </select>
+              </div>
+              <div class="form-field form-field--wide">
+                <label for="appointment-date">{{ translate('Choose an available date') }} <span>*</span></label>
+                <select id="appointment-date" formControlName="appointmentDate">
+                  <option value="" disabled>{{ translate('Select a date') }}</option>
+                  @for (date of availableDates; track trackDate($index, date)) {
+                    <option [value]="date.value">{{ date.label }}</option>
+                  }
+                </select>
+                <small class="field-hint">{{ translate('Only upcoming clinic days are listed. All times are local to the clinic.') }}</small>
+              </div>
+              <fieldset class="form-field form-field--wide slot-field">
+                <legend>{{ translate('Choose an available time') }} <span>*</span></legend>
+                @if (!appointmentForm.controls.appointmentDate.value) {
+                  <p class="slot-empty">{{ translate('Choose a date to see available times.') }}</p>
+                } @else if (availableSlots.length === 0) {
+                  <p class="slot-empty">{{ translate('No times remain for this date. Please choose another day.') }}</p>
+                } @else {
+                  <div class="slot-list">
+                    @for (slot of availableSlots; track slot) {
+                      <button
+                        class="slot-button"
+                        type="button"
+                        [class.slot-button--selected]="appointmentForm.controls.appointmentTime.value === slot"
+                        [attr.aria-pressed]="appointmentForm.controls.appointmentTime.value === slot"
+                        (click)="chooseSlot(slot)"
+                      >{{ formatTime(slot) }}</button>
+                    }
+                  </div>
+                }
+                @if (appointmentForm.controls.appointmentTime.touched && appointmentForm.controls.appointmentTime.invalid) {
+                  <small class="field-error">{{ translate('Please select an available time.') }}</small>
+                }
+              </fieldset>
+              <div class="form-field form-field--wide">
+                <label for="appointment-reason">{{ translate('Anything you’d like us to know?') }} <span class="label-optional">{{ translate('Optional') }}</span></label>
+                <textarea id="appointment-reason" rows="3" formControlName="reason" [placeholder]="translate(&quot;A short note for your visit (please don't include sensitive medical details)&quot;)"></textarea>
+              </div>
+            </div>
+            @if (bookingError) {
+              <p class="form-alert" role="alert">{{ bookingError }}</p>
+            }
+            <button class="button button--primary button--full submit-button" type="submit">
+              {{ translate('Send appointment request') }} <span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-privacy">{{ translate('Demo only — no personal information is sent or saved by a clinic.') }}</p>
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit-section" id="visit">
+    <div class="container">
+      <div class="section-heading" appReveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('A little local, a little lovely') }}</p>
+          <h2>{{ translate('Come as you') }} <em>{{ translate('are.') }}</em></h2>
+        </div>
+        <p class="section-heading__aside">{{ translate('A welcoming space, easy to find, with time set aside just for you.') }}</p>
+      </div>
+      <div class="visit-grid">
+        <div class="hours-card" appReveal>
+          <div class="card-heading">
+            <span class="card-heading__icon" aria-hidden="true">◷</span>
+            <div><p class="eyebrow">{{ translate('Opening hours') }}</p><h3>{{ translate('Time for your wellbeing.') }}</h3></div>
+          </div>
+          <div class="open-status" [class.open-status--closed]="!todayStatus.isOpen">
+            <span class="open-status__dot" aria-hidden="true"></span>
+            <strong>{{ translate(todayStatus.message) }}</strong>
+            <span>{{ translate('· based on your local time') }}</span>
+          </div>
+          <ul class="hours-list">
+            @for (day of clinic.hours; track day.day) {
+              <li [class.hours-list__today]="day.day === todayDay">
+                <span>{{ translate(day.day) }}</span>
+                @if (day.sessions.length === 0) {
+                  <span class="hours-closed">{{ translate('Closed') }}</span>
+                } @else {
+                  <span>{{ day.sessions[0].open ? formatSession(day.sessions[0].open, day.sessions[0].close) : '' }}
+                    @if (day.sessions.length > 1) { <i> · </i>{{ formatSession(day.sessions[1].open, day.sessions[1].close) }} }
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+          <p class="hours-footnote">{{ translate('Timings shown are sample clinic hours. Please verify before visiting.') }}</p>
+        </div>
+
+        <div class="location-card" appReveal>
+          <div class="location-card__top">
+            <div class="card-heading">
+              <span class="card-heading__icon" aria-hidden="true">⌖</span>
+              <div><p class="eyebrow">{{ translate('Find your way') }}</p><h3>{{ translate('We’re right around the corner.') }}</h3></div>
+            </div>
+            <a class="text-link" [href]="clinic.mapDirectionsUrl" target="_blank" rel="noopener noreferrer">
+              {{ translate('Get directions') }} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="map-frame">
+            <iframe
+              [src]="mapEmbedUrl"
+              [attr.title]="translate('Google Map showing the sample clinic location')"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <span class="map-caption">{{ translate('Sample map location · update pin before launch') }}</span>
+          </div>
+          <address>
+            <strong>{{ clinic.name }}</strong>
+            <span>{{ clinicAddress }}</span>
+            <small>{{ translate('Landmark:') }} {{ clinic.landmark }} {{ translate('· Sample address, please verify') }}</small>
+          </address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stories-section" id="stories">
+    <div class="container">
+      <div class="section-heading section-heading--center" appReveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('A little kindness goes a long way') }}</p>
+        <h2>{{ translate('Words that make our') }} <em>{{ translate('day.') }}</em></h2>
+        <p class="section-lead">{{ translate('Illustrative sample feedback only. Not real patient reviews.') }}</p>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card" appReveal>
+          <div class="testimonial-card__top"><span class="quote-mark" aria-hidden="true">“</span><span class="stars" [attr.aria-label]="translate('Example five-star rating')">★★★★★</span></div>
+          <blockquote>{{ translate('“I never felt rushed. Everything was explained in a way that made sense, and I left feeling genuinely cared for.”') }}</blockquote>
+          <div class="testimonial-author"><span class="author-avatar author-avatar--one">A</span><span><strong>{{ translate('Patient A') }}</strong><small>{{ translate('Illustrative demo feedback') }}</small></span></div>
+        </article>
+        <article class="testimonial-card testimonial-card--featured" appReveal>
+          <div class="testimonial-card__top"><span class="quote-mark" aria-hidden="true">“</span><span class="stars" [attr.aria-label]="translate('Example five-star rating')">★★★★★</span></div>
+          <blockquote>{{ translate('“A warm, thoughtful experience from the moment I walked in. I felt listened to — and that made all the difference.”') }}</blockquote>
+          <div class="testimonial-author"><span class="author-avatar author-avatar--two">B</span><span><strong>{{ translate('Patient B') }}</strong><small>{{ translate('Illustrative demo feedback') }}</small></span></div>
+        </article>
+        <article class="testimonial-card" appReveal>
+          <div class="testimonial-card__top"><span class="quote-mark" aria-hidden="true">“</span><span class="stars" [attr.aria-label]="translate('Example five-star rating')">★★★★★</span></div>
+          <blockquote>{{ translate('“The follow-up felt personal. I understood the plan and knew what to do next, which was a relief.”') }}</blockquote>
+          <div class="testimonial-author"><span class="author-avatar author-avatar--three">C</span><span><strong>{{ translate('Patient C') }}</strong><small>{{ translate('Illustrative demo feedback') }}</small></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-contact-section" id="contact">
+    <div class="container faq-contact-grid">
+      <div class="faq-column" appReveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ translate('A few things you might be wondering') }}</p>
+        <h2>{{ translate('Good to') }} <em>{{ translate('know.') }}</em></h2>
+        <div class="faq-list">
+          @for (faq of faqs; track faq.question; let index = $index) {
+            <article class="faq-item" [class.faq-item--open]="faqOpenIndex === index">
+              <h3>
+                <button
+                  type="button"
+                  [attr.aria-expanded]="faqOpenIndex === index"
+                  [attr.aria-controls]="'faq-answer-' + index"
+                  (click)="faqOpenIndex = faqOpenIndex === index ? -1 : index"
+                >
+                  {{ translate(faq.question) }} <span aria-hidden="true">{{ faqOpenIndex === index ? '−' : '+' }}</span>
+                </button>
+              </h3>
+              <div class="faq-answer" [id]="'faq-answer-' + index" [attr.hidden]="faqOpenIndex !== index">
+                <p>{{ translate(faq.answer) }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+
+      <div class="contact-card" appReveal>
+        <div class="contact-card__heading">
+          <p class="eyebrow eyebrow--light">{{ translate("We're just a message away") }}</p>
+          <h2>{{ translate('Say') }} <em>{{ translate('hello.') }}</em></h2>
+          <p>{{ translate('Questions before your visit? We’d love to help.') }}</p>
+        </div>
+        <div class="contact-quick-links">
+          <a [href]="'tel:' + clinic.phoneLink"><span aria-hidden="true">↗</span><span><small>{{ translate('GIVE US A CALL') }}</small><strong>{{ clinic.phone }}</strong></span></a>
+          <a [href]="'mailto:' + clinic.email"><span aria-hidden="true">✉</span><span><small>{{ translate('DROP US A NOTE') }}</small><strong>{{ clinic.email }}</strong></span></a>
+          <a [href]="whatsappContactUrl" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span><small>{{ translate('WHATSAPP') }}</small><strong>{{ translate('Message the clinic') }}</strong></span></a>
+          <div><span aria-hidden="true">⌖</span><span><small>{{ translate('COME ON OVER') }}</small><strong>{{ clinic.city }}, {{ clinic.region }}</strong></span></div>
+        </div>
+        <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate>
+          <label for="contact-name">{{ translate('Your name') }}</label>
+          <input id="contact-name" type="text" formControlName="name" autocomplete="name" [placeholder]="translate('How should we address you?')" />
+          @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) { <small class="field-error">{{ translate('Please enter your name.') }}</small> }
+          <label for="contact-email">{{ translate('Email address') }}</label>
+          <input id="contact-email" type="email" formControlName="email" autocomplete="email" [placeholder]="translate('you@example.com')" />
+          @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) { <small class="field-error">{{ translate('Enter a valid email address.') }}</small> }
+          <label for="contact-message">{{ translate('How can we help?') }}</label>
+          <textarea id="contact-message" rows="3" formControlName="message" [placeholder]="translate('Write us a little note…')"></textarea>
+          @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) { <small class="field-error">{{ translate('Please write at least 10 characters.') }}</small> }
+          @if (contactNotice) { <p class="contact-notice" role="status">{{ contactNotice }}</p> }
+          <button class="button button--cream button--full" type="submit">{{ translate('Send us a note') }} <span aria-hidden="true">↗</span></button>
+          <small class="contact-form__demo">{{ translate('Demo form only. Messages are not sent or stored.') }}</small>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="#home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M21 5v32M5 21h32" stroke="currentColor" stroke-width="4" stroke-linecap="round" /><circle cx="21" cy="21" r="17" stroke="currentColor" stroke-width="1.5" opacity=".3" /></svg>
+        </span>
+        <span class="brand__words"><strong>{{ clinic.name }}</strong><small>{{ translate('PERSONAL CARE, THOUGHTFULLY') }}</small></span>
+      </a>
+      <p>{{ translate(clinic.tagline) }} {{ translate('Thoughtful, person-first care for the everyday and the important.') }}</p>
+      <div class="footer-socials" [attr.aria-label]="translate('Social media')">
+        @for (social of clinic.socialLinks; track social.name) {
+          <a [href]="social.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.name + translate(' (replace with clinic profile)')">{{ social.name.slice(0, 2).toLowerCase() }}</a>
+        }
+      </div>
+    </div>
+    <div class="footer-column">
+      <h2>{{ translate('Find your way') }}</h2>
+      <a href="#about">{{ translate('Meet your doctor') }}</a>
+      <a href="#care">{{ translate('Medical services') }}</a>
+      <a href="#visit">{{ translate('Opening hours & location') }}</a>
+      <a href="#stories">{{ translate('Kind words') }}</a>
+      <a href="#appointment">{{ translate('Request a visit') }}</a>
+    </div>
+    <div class="footer-column">
+      <h2>{{ translate('Our services') }}</h2>
+      @for (service of services; track service.name) {
+        <a href="#care">{{ translate(service.name) }}</a>
+      }
+    </div>
+    <div class="footer-column">
+      <h2>{{ translate('Visit us') }}</h2>
+      <p>{{ clinic.address }}<br />{{ clinic.city }}, {{ clinic.region }} {{ clinic.postalCode }}</p>
+      <a [href]="'tel:' + clinic.phoneLink">{{ clinic.phone }}</a>
+      <a [href]="'mailto:' + clinic.email">{{ clinic.email }}</a>
+      <a [href]="clinic.mapDirectionsUrl" target="_blank" rel="noopener noreferrer">{{ translate('Get directions') }} ↗</a>
+    </div>
+    <div class="footer-hours">
+      <h2>{{ translate("When we're here") }}</h2>
+      <p>{{ translate('Monday') }} – {{ translate('Friday') }}<br /><strong>9:00 am – 1:00 pm<br />4:00 pm – 7:00 pm</strong></p>
+      <p>{{ translate('Saturday') }}<br /><strong>9:00 am – 1:00 pm</strong></p>
+      <p>{{ translate('Sunday') }}<br /><strong>{{ translate('Closed') }}</strong></p>
+      <small>{{ translate('Sample hours · verify before visiting') }}</small>
+    </div>
+  </div>
+  <div class="container footer-legal">
+    <span>
+      © {{ clinic.name }} · {{ translate('Demo website,') }} {{ clinic.city }}<br />
+      © JOINTOME@2026 · {{ translate('All rights reserved.') }}
+    </span>
+    <span>
+      <button type="button" (click)="privacyOpen = !privacyOpen" [attr.aria-expanded]="privacyOpen">{{ translate('Privacy notice') }}</button>
+      <button type="button" (click)="termsOpen = !termsOpen" [attr.aria-expanded]="termsOpen">{{ translate('Terms') }}</button>
+      <span>{{ translate('Sample information only — not medical advice.') }}</span>
+    </span>
+  </div>
+  <div class="container footer-policies">
+    @if (privacyOpen) {
+      <section class="footer-policy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">{{ translate('Privacy notice · demo') }}</h2>
+        <p>{{ translate('This sample frontend does not send form data to a server. Appointment requests are held in page memory only and are cleared when the page is reloaded. Do not enter sensitive medical information. A real clinic must publish its own privacy notice and explain its data processing before launch.') }}</p>
+      </section>
+    }
+    @if (termsOpen) {
+      <section class="footer-policy" aria-labelledby="terms-title">
+        <h2 id="terms-title">{{ translate('Terms · demo') }}</h2>
+        <p>{{ translate('All clinic, doctor, schedule, fee, location and testimonial information on this page is illustrative. Appointment requests are not delivered to the clinic and are not confirmed bookings. This website is not a source of medical advice or emergency care.') }}</p>
+      </section>
+    }
+  </div>
+</footer>
